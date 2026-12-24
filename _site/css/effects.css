@@ -3,6 +3,28 @@
  * animation and reduced-motion fallbacks.
  */
 
+/* Pointer-following snake, created by js/snake.js. */
+.cursor-snake {
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+}
+
+.cursor-snake span {
+  position: fixed;
+  top: 0;
+  left: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--glow);
+  will-change: transform;
+}
+
+.cursor-snake span:first-child {
+  background: var(--accent-soft);
+}
+
 /* Elements start shifted and fade in once scripts mark them visible. */
 .reveal {
   opacity: 0;
