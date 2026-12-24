@@ -1,0 +1,107 @@
+/*
+ * Fixed piano keyboard and falling-ball animation. The keys are visual only
+ * and have no sound or input behavior.
+ */
+
+:root {
+  --piano-height: clamp(76px, 11vw, 108px);
+}
+
+body {
+  padding-bottom: calc(var(--piano-height) + env(safe-area-inset-bottom, 0px));
+}
+
+.piano {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 13;
+  height: var(--piano-height);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  border-top: 2px solid rgba(255, 255, 255, 0.18);
+  background: #080808;
+  box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+}
+
+.piano-keys {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.piano-key {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  display: block;
+  border-radius: 0 0 4px 4px;
+  transition: background 100ms ease, box-shadow 100ms ease;
+}
+
+.piano-key.white {
+  width: calc(100% / 14);
+  border: 1px solid #8c867c;
+  border-top: 0;
+  background: linear-gradient(180deg, #fffdf6, #ded8cc);
+}
+
+.piano-key.black {
+  z-index: 2;
+  width: calc(100% / 14 * 0.62);
+  height: 62%;
+  bottom: auto;
+  border: 1px solid #000;
+  background: linear-gradient(180deg, #34312d, #090909 70%);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.55);
+  transform: translateX(-50%);
+}
+
+.piano-key.white.hit {
+  background: linear-gradient(180deg, #ffe891, var(--accent));
+  box-shadow: inset 0 0 18px rgba(255, 77, 36, 0.65);
+}
+
+.piano-key.black.hit {
+  background: linear-gradient(180deg, var(--accent-soft), var(--accent));
+  box-shadow: 0 0 18px var(--accent-soft);
+}
+
+.piano-ball {
+  position: fixed;
+  z-index: 14;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  box-shadow: 0 0 14px var(--accent-soft);
+  pointer-events: none;
+  animation: piano-ball-fall 650ms cubic-bezier(0.4, 0, 0.9, 0.55) forwards;
+}
+
+.to-top {
+  bottom: calc(var(--piano-height) + 1rem + env(safe-area-inset-bottom, 0px));
+}
+
+@keyframes piano-ball-fall {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.75);
+  }
+  12% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 1;
+    transform: translate(-50%, calc(-50% + var(--ball-fall))) scale(1);
+  }
+  86% {
+    opacity: 1;
+    transform: translate(-50%, calc(-50% + var(--ball-fall) - 18px)) scale(1.05);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, calc(-50% + var(--ball-fall))) scale(0.8);
+  }
+}

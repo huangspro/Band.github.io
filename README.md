@@ -67,10 +67,10 @@ avif. A picture with the wrong name is not picked up.
 ## Structure
 
 - `index.html`: page shell with navigation, lightbox and back-to-top button.
-- `css/`: `base.css`, `hero.css`, `sections.css`, `effects.css`.
+- `css/`: `base.css`, `hero.css`, `sections.css`, `effects.css`, `piano.css`.
 - `js/`: `main.js` loads sections; `nav.js`, `gallery.js`, `effects.js`,
-  `snake.js` add navigation, the photo lightbox, reveal animations, the audio
-  equalizer and the pointer-following snake.
+  `snake.js`, `piano.js` add navigation, the photo lightbox, reveal animations,
+  the audio equalizer, the pointer-following snake and the silent piano.
 - `resources/`: all text, pictures, videos and tracks.
 - `scripts/scan.js`: reads the fixed folder and file names.
 - `scripts/build.js`: generates the pages into `_site/`.
