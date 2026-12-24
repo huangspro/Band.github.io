@@ -1,0 +1,291 @@
+/*
+ * Content section styles: shared section headings, member mosaics,
+ * video cards and music tracks.
+ */
+
+.section {
+  width: min(100% - 2.5rem, var(--max-width));
+  margin: 0 auto;
+  padding: clamp(3rem, 8vw, 5.5rem) 0;
+  border-top: 1px solid var(--line);
+  counter-increment: section;
+}
+
+.section-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+  margin: 0 0 2.2rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.3rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+/* Short accent bar beside each section title. */
+.section-title::before {
+  content: "";
+  flex: none;
+  width: 2.25rem;
+  height: 0.2rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
+}
+
+/* Large outlined section number, counted automatically. */
+.section-title::after {
+  content: counter(section, decimal-leading-zero);
+  margin-left: auto;
+  color: rgba(255, 255, 255, 0.06);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.2);
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 0.8;
+}
+
+/* Band members: photo mosaic and text side by side. */
+.member-list {
+  display: grid;
+  gap: clamp(3rem, 7vw, 5.5rem);
+}
+
+.member {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+}
+
+/* Put every second gallery on the right for an alternating layout. */
+.member:nth-child(even) .member-gallery {
+  order: 2;
+}
+
+/* Two-column photo mosaic. Images keep their full shape. */
+.member-gallery {
+  columns: 2;
+  column-gap: 0.8rem;
+}
+
+.member-gallery img {
+  width: 100%;
+  height: auto;
+  margin: 0 0 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
+  break-inside: avoid;
+  filter: saturate(0.94);
+  cursor: zoom-in;
+  transition: filter 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.member-info {
+  padding-left: clamp(1.1rem, 2.5vw, 2rem);
+  border-left: 2px solid var(--accent);
+}
+
+.member-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.member-role {
+  margin: 0.5rem 0 1.2rem;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Blank lines in the text file become paragraph breaks. */
+.member-bio {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  white-space: pre-line;
+}
+
+/* Video players. */
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: var(--gap);
+}
+
+.video-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--surface-light), var(--surface) 65%);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-card video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #000;
+  transition: transform 0.5s ease;
+}
+
+.video-title {
+  margin: 0;
+  padding: 1rem 1.2rem;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
+.video-title::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 0.65rem;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+}
+
+/* Audio tracks. */
+.music-list {
+  display: grid;
+  gap: 1rem;
+  counter-reset: track;
+}
+
+.track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 1.5rem;
+  align-items: center;
+  padding: 1.2rem 1.6rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: linear-gradient(160deg, var(--surface-light), var(--surface) 65%);
+  counter-increment: track;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Track number in the left column. */
+.track::before {
+  content: counter(track, decimal-leading-zero);
+  grid-row: 1 / span 2;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+}
+
+.track-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 0.65rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.track audio {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+/* Small equalizer bars that appear while a track plays. */
+.track .eq {
+  display: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.track.playing .eq {
+  display: inline-flex;
+}
+
+.eq i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent-soft), var(--accent));
+  transform-origin: bottom;
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
+
+.eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.eq i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+.eq i:nth-child(4) {
+  animation-delay: -0.15s;
+}
+
+.video-card video:focus-visible,
+.track audio:focus-visible,
+.to-top:focus-visible,
+.nav-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Lift cards on devices that can hover. */
+@media (hover: hover) {
+  .video-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 30px 60px -30px var(--glow);
+  }
+
+  .video-card:hover video {
+    transform: scale(1.02);
+  }
+
+  .member-gallery img:hover {
+    border-color: var(--accent);
+    filter: saturate(1.05);
+    transform: scale(1.015);
+  }
+
+  .track:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 77, 36, 0.55);
+    box-shadow: 0 24px 50px -32px var(--glow);
+  }
+}
+
+@media (max-width: 800px) {
+  .member {
+    grid-template-columns: 1fr;
+  }
+
+  .member:nth-child(even) .member-gallery {
+    order: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .section {
+    width: min(100% - 2rem, var(--max-width));
+  }
+
+  .track {
+    column-gap: 1rem;
+    padding: 1rem 1.1rem;
+  }
+}

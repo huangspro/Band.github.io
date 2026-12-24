@@ -1,157 +1,8 @@
 /*
- * Styles for the whole band site: theme, layout and responsive rules.
- * Change the colors and fonts in :root to change the look of the site.
- *
- * Picture rules:
- * - .hero-poster fills the width and keeps the whole image, with no crop.
- * - .member-gallery shows member pictures in a two-column mosaic, no crop.
- * - Video posters are shown inside the 16:9 video frame.
+ * Content section styles: shared section headings, member mosaics,
+ * video cards and music tracks.
  */
 
-:root {
-  --bg: #0b0b0c;
-  --surface: #181715;
-  --surface-light: #201e1b;
-  --line: rgba(255, 255, 255, 0.12);
-  --text: #f5f2ea;
-  --muted: #aca59a;
-  --accent: #ff4d24;
-  --accent-soft: #ffd447;
-  --glow: rgba(255, 77, 36, 0.35);
-  --max-width: 1120px;
-  --gap: clamp(1rem, 2.5vw, 1.75rem);
-  --radius: 18px;
-  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Helvetica Neue", Arial, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  color-scheme: dark;
-  scroll-behavior: smooth;
-}
-
-body {
-  margin: 0;
-  background:
-    radial-gradient(900px 600px at 85% -10%, rgba(255, 77, 36, 0.18), transparent 65%),
-    radial-gradient(700px 500px at 0% 35%, rgba(255, 212, 71, 0.07), transparent 60%),
-    var(--bg);
-  color: var(--text);
-  font-family: var(--font-body);
-  line-height: 1.6;
-}
-
-/* Faint grid behind the page, fading out toward the bottom. */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-  background-size: 80px 80px;
-  -webkit-mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
-  mask-image: radial-gradient(ellipse at 50% 0%, #000 0%, transparent 70%);
-}
-
-main {
-  position: relative;
-  z-index: 1;
-  counter-reset: section;
-}
-
-img,
-video {
-  display: block;
-  max-width: 100%;
-}
-
-::selection {
-  background: var(--accent);
-  color: #fff;
-}
-
-/* Hide sections whose resource file has no content. */
-#hero:empty,
-.section:empty {
-  display: none;
-}
-
-/* Opening poster, band name and motto. */
-#hero {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  text-align: center;
-  background: #000;
-}
-
-/* Warm glow behind the name and motto. */
-#hero::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -35%;
-  z-index: -1;
-  width: min(900px, 130vw);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  background: radial-gradient(circle, rgba(255, 77, 36, 0.24), transparent 62%);
-  pointer-events: none;
-}
-
-.hero-poster {
-  width: 100%;
-  height: auto;
-  border-bottom: 1px solid var(--line);
-}
-
-.hero-name {
-  margin: clamp(1.75rem, 5vw, 3.25rem) auto 0;
-  padding: 0 1rem;
-  max-width: 14ch;
-  color: #fff;
-  background: linear-gradient(180deg, #fff 35%, #b9b2a5 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-family: var(--font-display);
-  font-size: clamp(2.75rem, 10vw, 7rem);
-  font-weight: 900;
-  line-height: 0.88;
-  letter-spacing: -0.04em;
-  text-transform: uppercase;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-  filter: drop-shadow(0 16px 40px rgba(0, 0, 0, 0.6));
-}
-
-.hero-motto {
-  margin: 1.5rem auto 0;
-  padding: 0 1.5rem clamp(2.75rem, 7vw, 5rem);
-  max-width: 52ch;
-  color: var(--muted);
-  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-
-.hero-motto::before {
-  content: "";
-  display: block;
-  width: 56px;
-  height: 3px;
-  margin: 0 auto 1.4rem;
-  background: var(--accent);
-}
-
-/* Shared section layout. */
 .section {
   width: min(100% - 2.5rem, var(--max-width));
   margin: 0 auto;
@@ -165,7 +16,7 @@ video {
   flex-wrap: wrap;
   align-items: center;
   gap: 0.85rem;
-  margin: 0 0 1.9rem;
+  margin: 0 0 2.2rem;
   font-family: var(--font-display);
   font-size: clamp(1.5rem, 3vw, 2.3rem);
   font-weight: 800;
@@ -180,7 +31,7 @@ video {
   flex: none;
   width: 2.25rem;
   height: 0.2rem;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--accent-soft));
 }
 
 /* Large outlined section number, counted automatically. */
@@ -228,7 +79,8 @@ video {
   background: var(--surface);
   break-inside: avoid;
   filter: saturate(0.94);
-  transition: filter 0.3s ease, border-color 0.3s ease;
+  cursor: zoom-in;
+  transition: filter 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
 }
 
 .member-info {
@@ -263,10 +115,6 @@ video {
   white-space: pre-line;
 }
 
-.member-bio.load-error {
-  text-align: left;
-}
-
 /* Video players. */
 .video-grid {
   display: grid;
@@ -288,6 +136,7 @@ video {
   aspect-ratio: 16 / 9;
   object-fit: contain;
   background: #000;
+  transition: transform 0.5s ease;
 }
 
 .video-title {
@@ -325,7 +174,7 @@ video {
   border-radius: var(--radius);
   background: linear-gradient(160deg, var(--surface-light), var(--surface) 65%);
   counter-increment: track;
-  transition: border-color 0.3s ease;
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Track number in the left column. */
@@ -341,6 +190,9 @@ video {
 }
 
 .track-title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   margin: 0 0 0.65rem;
   font-size: 1.05rem;
   font-weight: 600;
@@ -351,8 +203,43 @@ video {
   accent-color: var(--accent);
 }
 
+/* Small equalizer bars that appear while a track plays. */
+.track .eq {
+  display: none;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.track.playing .eq {
+  display: inline-flex;
+}
+
+.eq i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--accent-soft), var(--accent));
+  transform-origin: bottom;
+  animation: eq-bounce 0.9s ease-in-out infinite;
+}
+
+.eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.eq i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+.eq i:nth-child(4) {
+  animation-delay: -0.15s;
+}
+
 .video-card video:focus-visible,
-.track audio:focus-visible {
+.track audio:focus-visible,
+.to-top:focus-visible,
+.nav-toggle:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -365,25 +252,21 @@ video {
     box-shadow: 0 30px 60px -30px var(--glow);
   }
 
+  .video-card:hover video {
+    transform: scale(1.02);
+  }
+
   .member-gallery img:hover {
     border-color: var(--accent);
     filter: saturate(1.05);
+    transform: scale(1.015);
   }
 
   .track:hover {
+    transform: translateY(-3px);
     border-color: rgba(255, 77, 36, 0.55);
+    box-shadow: 0 24px 50px -32px var(--glow);
   }
-}
-
-/* Message shown when a resource file cannot be loaded. */
-.load-error {
-  color: var(--muted);
-  font-style: italic;
-  text-align: center;
-}
-
-.section.load-error {
-  padding-block: 2rem;
 }
 
 @media (max-width: 800px) {
@@ -404,17 +287,5 @@ video {
   .track {
     column-gap: 1rem;
     padding: 1rem 1.1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  .member-gallery img,
-  .video-card,
-  .track {
-    transition: none;
   }
 }

@@ -1,12 +1,22 @@
 /*
- * Loads the four generated resource HTML files into the matching sections.
- * An empty file leaves its section hidden.
+ * Loads the four generated resource HTML files into the matching sections
+ * and starts the navigation, gallery and motion scripts once all are done.
  */
 
 $(function () {
   'use strict';
 
   var sections = ['hero', 'members', 'videos', 'music'];
+  var pending = sections.length;
+
+  // Start the page scripts after the last section request settles.
+  function ready() {
+    pending -= 1;
+    if (pending > 0) return;
+    window.BandNav.init();
+    window.BandGallery.init();
+    window.BandEffects.init();
+  }
 
   $.each(sections, function (_, name) {
     var $target = $('#' + name);
@@ -27,6 +37,7 @@ $(function () {
       })
       .fail(function () {
         $target.addClass('load-error').text('This section could not be loaded.');
-      });
+      })
+      .always(ready);
   });
 });

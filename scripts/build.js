@@ -33,14 +33,18 @@ function section(title, body) {
 
 function renderHero(hero) {
   const parts = [];
+  const text = [];
   if (hero.poster) {
     assets.push(hero.poster);
     const alt = hero.name ? escapeHtml(hero.name) : '';
     parts.push(`<img class="hero-poster" src="${urlFor(hero.poster.rel)}" alt="${alt}">`);
   }
-  if (hero.name) parts.push(`<h1 class="hero-name">${escapeHtml(hero.name)}</h1>`);
-  if (hero.motto) parts.push(`<p class="hero-motto">${escapeHtml(hero.motto)}</p>`);
-  return parts.join('\n');
+  if (hero.name) text.push(`<h1 class="hero-name">${escapeHtml(hero.name)}</h1>`);
+  if (hero.motto) text.push(`<p class="hero-motto">${escapeHtml(hero.motto)}</p>`);
+  if (!parts.length && !text.length) return '';
+  if (text.length) parts.push(`<div class="hero-text">\n${text.join('\n')}\n</div>`);
+  parts.push('<button class="hero-scroll" type="button" aria-label="Scroll down"></button>');
+  return `<div class="hero-inner">\n${parts.join('\n')}\n</div>`;
 }
 
 function renderMembers(members) {
